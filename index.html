@@ -439,6 +439,7 @@
       </p>
       <div class="hero-actions">
         <a href="https://t.me/ArXiMaG" target="_blank" rel="noopener" class="btn btn-primary">Обсудить задачу в Telegram (@ArXiMaG)</a>
+        <a href="https://t.me/Egorik_Test_Bot" target="_blank" rel="noopener" class="btn btn-ghost">🤖 Попробовать живого AI-бота</a>
         <a href="#cases" class="btn btn-ghost">Смотреть кейсы</a>
       </div>
       <div class="stats">
@@ -464,6 +465,49 @@
       </div>
 
       <div class="cases">
+        <!-- Case 0: Live AI Demo Bot -->
+        <article class="case-card">
+          <div class="case-media">
+            <div class="poly-mock" style="border-color:rgba(168,85,247,0.35);">
+              <div class="poly-top">
+                <span style="color:#fff;font-weight:700;">@Egorik_Test_Bot</span>
+                <span class="poly-pill" style="background:rgba(168,85,247,0.2);color:#c084fc;">AI DEMO</span>
+              </div>
+              <div style="font-size:12.5px;color:#cbd5e1;line-height:1.55;margin-bottom:14px;">
+                <div style="background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:10px;margin-bottom:8px;">
+                  <span style="color:#38bdf8;">User:</span> Нужен бот, который сам напоминает клиентам
+                </div>
+                <div style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);padding:10px 12px;border-radius:10px;">
+                  <span style="color:#c084fc;">AI Bot:</span> Запомнил контекст! Поставил проактивный триггер в APScheduler — напишу сам через 15 сек.
+                </div>
+              </div>
+              <a href="https://t.me/Egorik_Test_Bot" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width:100%;">🤖 Открыть и протестировать бота</a>
+            </div>
+          </div>
+          <div class="case-body">
+            <div>
+              <div class="case-type">Python 3.11 · aiogram 3 · LLM API · Docker</div>
+              <h3>Проактивный AI-ассистент в Telegram (Live Demo)</h3>
+              <p>
+                Рабочий MVP умного Telegram-бота, которого можно пощупать прямо сейчас: ведёт осмысленный диалог, помнит контекст и сам инициирует сообщения по расписанию.
+              </p>
+              <ul class="case-points">
+                <li>Чистый асинхронный код на Python (aiogram 3), без конструкторов</li>
+                <li>OpenAI-совместимый SDK — переключение между DeepSeek / Gemini / GPT за 1 строку в .env</li>
+                <li>Хранение истории диалогов в SQLite / PostgreSQL по каждому пользователю</li>
+                <li>Кнопка «Тест проактивности» на APScheduler + готовый Docker / docker-compose</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Python / aiogram 3</span>
+              <span class="tag">LLM API</span>
+              <span class="tag">SQLite / Postgres</span>
+              <span class="tag">APScheduler</span>
+              <span class="tag">Docker</span>
+            </div>
+          </div>
+        </article>
+
         <!-- Case 1 -->
         <article class="case-card">
           <div class="case-media">
