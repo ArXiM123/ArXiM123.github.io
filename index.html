@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ArXiMaG — Telegram-боты, AI-автоматизация и кодовое видео</title>
   <meta name="description" content="Разработка Telegram-ботов, парсеров, AI-автоматизаций 24/7 и программного видео (Reels / Shorts / TikTok). Быстрый запуск MVP под ключ." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ArXiMaG — Telegram-боты, парсеры и AI-автоматизация" />
+  <meta property="og:description" content="Рабочие MVP под ключ: Telegram-боты на Python (aiogram 3), парсеры API/каналов 24/7, аналитические дашборды и программное видео на Remotion." />
+  <meta property="og:url" content="https://arxim123.github.io/" />
+  <meta property="og:image" content="https://arxim123.github.io/assets/grisha-bot.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070910'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%23f1f5f9'%3EAM%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -97,6 +104,7 @@
       transition: color 0.2s;
     }
     .nav-links a:hover { color: #fff; }
+    .nav-links a.btn-primary { color: #fff; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -111,9 +119,9 @@
       cursor: pointer;
     }
     .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
       color: #fff;
-      box-shadow: 0 8px 28px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 8px 28px rgba(29, 78, 216, 0.38);
     }
     .btn-primary:hover {
       transform: translateY(-2px);
@@ -198,6 +206,7 @@
 
     /* Sections */
     section { padding: 56px 0; }
+    section[id] { scroll-margin-top: 84px; }
     .section-head {
       margin-bottom: 32px;
     }
@@ -323,6 +332,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 12px;
@@ -403,10 +414,13 @@
     }
 
     @media (max-width: 860px) {
-      .case-card { grid-template-columns: 1fr; }
-      .case-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 220px; }
-      .services-grid { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: 1fr; }
+      .case-card { grid-template-columns: minmax(0, 1fr); }
+      .case-media, .case-body { min-width: 0; }
+      .case-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 220px; padding: 16px; }
+      .case-body { padding: 20px; }
+      .poly-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) auto; font-size: 11.5px; }
+      .services-grid { grid-template-columns: minmax(0, 1fr); }
+      .stats { grid-template-columns: minmax(0, 1fr); }
       .nav-links a:not(.btn) { display: none; }
     }
   </style>
@@ -423,7 +437,7 @@
       <nav class="nav-links">
         <a href="#cases">Кейсы</a>
         <a href="#services">Услуги</a>
-        <a href="https://t.me/ArXiMaG" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Написать в Telegram</a>
+        <a href="https://t.me/ArXiMaG" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Написать в Telegram</a>
       </nav>
     </div>
   </header>
@@ -438,9 +452,9 @@
         Собираю рабочие MVP без костылей: боты с ИИ и фоновыми планировщиками, парсеры данных с деплоем 24/7 и программный рендер вертикальных роликов (Reels / Shorts / TikTok).
       </p>
       <div class="hero-actions">
-        <a href="https://t.me/ArXiMaG" target="_blank" rel="noopener" class="btn btn-primary">Обсудить задачу в Telegram (@ArXiMaG)</a>
-        <a href="https://t.me/Egorik_Test_Bot" target="_blank" rel="noopener" class="btn btn-ghost">🤖 Попробовать живого AI-бота</a>
+        <a href="https://t.me/ArXiMaG" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Обсудить задачу в Telegram (@ArXiMaG)</a>
         <a href="#cases" class="btn btn-ghost">Смотреть кейсы</a>
+        <a href="#services" class="btn btn-ghost">Услуги и сроки</a>
       </div>
       <div class="stats">
         <div class="stat-card">
@@ -465,13 +479,13 @@
       </div>
 
       <div class="cases">
-        <!-- Case 0: Live AI Demo Bot -->
+        <!-- Case 0: AI Demo Bot -->
         <article class="case-card">
           <div class="case-media">
             <div class="poly-mock" style="border-color:rgba(168,85,247,0.35);">
               <div class="poly-top">
                 <span style="color:#fff;font-weight:700;">@Egorik_Test_Bot</span>
-                <span class="poly-pill" style="background:rgba(168,85,247,0.2);color:#c084fc;">AI DEMO</span>
+                <span class="poly-pill" style="background:rgba(168,85,247,0.2);color:#c084fc;">MVP · ДЕМО ПО ЗАПРОСУ</span>
               </div>
               <div style="font-size:12.5px;color:#cbd5e1;line-height:1.55;margin-bottom:14px;">
                 <div style="background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:10px;margin-bottom:8px;">
@@ -481,15 +495,15 @@
                   <span style="color:#c084fc;">AI Bot:</span> Запомнил контекст! Поставил проактивный триггер в APScheduler — напишу сам через 15 сек.
                 </div>
               </div>
-              <a href="https://t.me/Egorik_Test_Bot" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width:100%;">🤖 Открыть и протестировать бота</a>
+              <a href="https://t.me/ArXiMaG" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width:100%;">💬 Запросить живой тест в @ArXiMaG</a>
             </div>
           </div>
           <div class="case-body">
             <div>
               <div class="case-type">Python 3.11 · aiogram 3 · LLM API · Docker</div>
-              <h3>Проактивный AI-ассистент в Telegram (Live Demo)</h3>
+              <h3>Проактивный AI-ассистент в Telegram (MVP)</h3>
               <p>
-                Рабочий MVP умного Telegram-бота, которого можно пощупать прямо сейчас: ведёт осмысленный диалог, помнит контекст и сам инициирует сообщения по расписанию.
+                Готовый MVP умного Telegram-бота: ведёт осмысленный диалог, помнит контекст и сам инициирует сообщения по расписанию. Поднимаю живой тестовый инстанс по запросу за пару минут.
               </p>
               <ul class="case-points">
                 <li>Чистый асинхронный код на Python (aiogram 3), без конструкторов</li>
@@ -541,46 +555,46 @@
           <div class="case-media">
             <div class="poly-mock">
               <div class="poly-top">
-                <span style="color:#fff;font-weight:700;">Polymarket Smart Alerts</span>
-                <span class="poly-pill">LIVE 24/7</span>
+                <span style="color:#fff;font-weight:700;">Polymarket Tracker v3.1</span>
+                <span class="poly-pill">АРХИТЕКТУРА</span>
               </div>
-              <div class="poly-row" style="background:transparent;color:#64748b;font-size:11px;padding:4px 10px;">
-                <span>НИША / ТРЕЙДЕР</span>
-                <span style="text-align:right;">PROFIT</span>
-                <span style="text-align:right;">WINRATE</span>
-              </div>
-              <div class="poly-row">
-                <span style="color:#e2e8f0;">Politics · Smart #01</span>
-                <span class="poly-green">+$48.2K</span>
-                <span class="poly-blue">91.4%</span>
+              <div class="poly-row" style="background:transparent;color:#94a3b8;font-size:11px;padding:4px 10px;">
+                <span>МОДУЛЬ СИСТЕМЫ</span>
+                <span style="text-align:right;">ПАРАМЕТР</span>
+                <span style="text-align:right;">СТАТУС</span>
               </div>
               <div class="poly-row">
-                <span style="color:#e2e8f0;">Crypto · Whale #04</span>
-                <span class="poly-green">+$31.7K</span>
-                <span class="poly-blue">88.0%</span>
+                <span style="color:#e2e8f0;">Скоринг кошельков</span>
+                <span class="poly-blue">500 сд. + DD&lt;20%</span>
+                <span class="poly-green">API v2</span>
               </div>
               <div class="poly-row">
-                <span style="color:#e2e8f0;">Sports · Edge #09</span>
-                <span class="poly-green">+$19.5K</span>
-                <span class="poly-blue">86.2%</span>
+                <span style="color:#e2e8f0;">Авто-журнал бэктеста</span>
+                <span class="poly-blue">Спред 1.5¢</span>
+                <span class="poly-green">Gamma</span>
+              </div>
+              <div class="poly-row">
+                <span style="color:#e2e8f0;">Облачный сбор + TG</span>
+                <span class="poly-blue">Cron 4h</span>
+                <span class="poly-green">Actions</span>
               </div>
               <div style="margin-top:12px;padding:10px;border-radius:8px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.2);font-size:11.5px;color:#cbd5e1;">
-                Paper Trading Engine · Live Gamma &amp; Data API v2 · Drawdown &lt; 20% Filter
+                Пагинация по времени · Учёт unredeemed-убытков · Дедупликация кластеров
               </div>
             </div>
           </div>
           <div class="case-body">
             <div>
               <div class="case-type">API-аналитика · Веб-дашборд · Telegram-алерты</div>
-              <h3>Сканер рынков Polymarket + Paper Trading</h3>
+              <h3>Сканер рынков Polymarket + Авто-журнал бэктеста</h3>
               <p>
-                Связка из фонового сканера API, Telegram-бота уведомлений и локального веб-дашборда для отслеживания прибыльных трейдеров по 6 нишам.
+                Связка из фонового сканера REST API, облачного журнала сигналов с авто-резолвом и интерактивного HTML-дашборда для отбора стабильных кошельков по 6 нишам.
               </p>
               <ul class="case-points">
-                <li>Интеграция с Gamma API и Data API v2 (фильтр просадки &lt; 20%)</li>
-                <li>Автоматический Paper Trading с обновлением живых котировок</li>
-                <li>Мгновенные сигналы в Telegram при входе смарт-мани в сделку</li>
-                <li>Автономный облачный запуск по расписанию 24/7</li>
+                <li>Пагинация Data API v2 по времени + учёт сгоревших позиций (фильтр MaxDD &lt; 20%, ≥ 25 сделок)</li>
+                <li>Авто-журнал сигналов с расчётом Net ROI с учётом спреда (1.5¢) и склейкой коррелирующих рынков</li>
+                <li>Автоматический запуск каждые 4 часа в GitHub Actions и отправка алертов в Telegram</li>
+                <li>Веб-дашборд с ручным Paper Trading, живым обновлением котировок и экспортом/импортом JSON</li>
               </ul>
             </div>
             <div class="tags">
@@ -595,10 +609,10 @@
         <!-- Case 3 -->
         <article class="case-card">
           <div class="case-media" style="flex-direction:column;gap:10px;">
-            <video controls playsinline preload="metadata" poster="assets/remotion-studio.png" style="width:100%;max-width:260px;max-height:420px;border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,0.65);background:#000;">
+            <video controls playsinline preload="metadata" poster="assets/remotion-studio.png" aria-label="Демонстрационный вертикальный ролик музыкального квиза 9:16" style="width:100%;max-width:260px;max-height:420px;border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,0.65);background:#000;">
               <source src="assets/demo-reels.mp4" type="video/mp4" />
             </video>
-            <span style="font-size:12px;color:#94a3b8;font-family:'JetBrains Mono',monospace;">▶ Нажми Play (18.5с · звук + анимация)</span>
+            <span style="font-size:12px;color:#94a3b8;font-family:'JetBrains Mono',monospace;text-align:center;">▶ Нажми Play (18.5с · квиз 9:16 с таймером, анимацией и звуком −14 LUFS)</span>
           </div>
           <div class="case-body">
             <div>
@@ -671,14 +685,14 @@
       <div class="cta-box">
         <h2>Есть задача? Давайте обсудим</h2>
         <p>Напишите в Telegram — разберу ТЗ, предложу 1–2 варианта реализации по бюджету и срокам, и сразу скажу, смогу ли взять проект.</p>
-        <a href="https://t.me/ArXiMaG" target="_blank" rel="noopener" class="btn btn-primary">Написать @ArXiMaG в Telegram</a>
+        <a href="https://t.me/ArXiMaG" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Написать @ArXiMaG в Telegram</a>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      © 2026 ArXiMaG · Telegram: <a href="https://t.me/ArXiMaG" style="color:var(--accent);text-decoration:none;">@ArXiMaG</a>
+      © 2026 ArXiMaG · Telegram: <a href="https://t.me/ArXiMaG" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">@ArXiMaG</a>
     </div>
   </footer>
 </body>
